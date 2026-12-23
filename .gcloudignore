@@ -1,4 +1,15 @@
 .git/
+.gemini/
+.local/
+.android/
+.gradle/
+.config/
+.npm/
+.bashrc
+.profile
+.bash_logout
+.gitconfig
+.firebaserc
 .env*
 .next/cache/
 node_modules/.cache/
