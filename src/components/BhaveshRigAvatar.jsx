@@ -6,10 +6,10 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
   return (
     <div className={`rig-avatar-stage rig-mode-${mode}`}>
       <svg
-        viewBox="0 0 420 440"
+        viewBox="-35 0 490 440"
         className="rig-svg"
         role="img"
-        aria-label={`Bhavesh animated character in ${mode} pose`}
+        aria-label="Bhavesh animated 3D character"
       >
         <defs>
           <radialGradient id="skin3d" cx="46%" cy="35%" r="65%">
@@ -53,7 +53,7 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
           </linearGradient>
 
           <radialGradient id="screenGlow" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.26" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.24" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
 
@@ -63,7 +63,7 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
               dy="14"
               stdDeviation="10"
               floodColor="#000000"
-              floodOpacity="0.55"
+              floodOpacity="0.52"
             />
           </filter>
         </defs>
@@ -72,19 +72,73 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
           <ellipse
             cx="210"
             cy="245"
-            rx="140"
-            ry="110"
+            rx="145"
+            ry="112"
             fill="url(#screenGlow)"
             className="rig-screen-glow"
           />
         )}
 
         {/* ============================================================
-            UPPER BODY + HEAD RIG
+            LEFT ARM & HAND BONE (seamless rounded shoulder joint)
+            ============================================================ */}
+        <g className="rig-left-arm">
+          <circle cx="138" cy="272" r="20" fill="url(#armShade)" />
+          <path
+            d="M 122 268 C 96 296, 92 338, 114 366 L 146 360 C 134 336, 138 302, 150 278 Z"
+            fill="url(#armShade)"
+            stroke="rgba(255,255,255,0.3)"
+            strokeWidth="1.2"
+          />
+          <g className="rig-left-hand">
+            <circle
+              cx="130"
+              cy="366"
+              r="14"
+              fill="url(#skin3d)"
+              stroke="rgba(255,255,255,0.4)"
+              strokeWidth="1.2"
+            />
+          </g>
+        </g>
+
+        {/* ============================================================
+            RIGHT ARM & HAND BONE (seamless rounded shoulder joint)
+            ============================================================ */}
+        <g className="rig-right-arm">
+          <circle cx="282" cy="272" r="20" fill="url(#armShade)" />
+          <path
+            d="M 298 268 C 324 296, 328 338, 306 366 L 274 360 C 286 336, 282 302, 270 278 Z"
+            fill="url(#armShade)"
+            stroke="rgba(255,255,255,0.3)"
+            strokeWidth="1.2"
+          />
+          <g className="rig-right-hand">
+            <circle
+              cx="290"
+              cy="366"
+              r="14"
+              fill="url(#skin3d)"
+              stroke="rgba(255,255,255,0.4)"
+              strokeWidth="1.2"
+            />
+            {mode === 'hello' && (
+              <g className="rig-wave-fingers">
+                <line x1="281" y1="378" x2="276" y2="392" stroke="url(#skin3d)" strokeWidth="5.5" strokeLinecap="round" />
+                <line x1="288" y1="380" x2="287" y2="395" stroke="url(#skin3d)" strokeWidth="5.5" strokeLinecap="round" />
+                <line x1="296" y1="379" x2="298" y2="394" stroke="url(#skin3d)" strokeWidth="5.5" strokeLinecap="round" />
+                <line x1="302" y1="374" x2="309" y2="386" stroke="url(#skin3d)" strokeWidth="5" strokeLinecap="round" />
+              </g>
+            )}
+          </g>
+        </g>
+
+        {/* ============================================================
+            UPPER BODY + HEAD RIG (drawn above shoulder seams!)
             ============================================================ */}
         <g className="rig-torso" filter="url(#softDrop)">
           <path
-            d="M 118 398 C 118 312, 134 258, 175 248 L 245 248 C 286 258, 302 312, 302 398 Z"
+            d="M 118 402 C 118 312, 134 256, 175 248 L 245 248 C 286 256, 302 312, 302 402 Z"
             fill="url(#hoodie3d)"
             stroke="rgba(255,255,255,0.45)"
             strokeWidth="1.5"
@@ -128,7 +182,7 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
           />
 
           <path
-            d="M 188 214 L 188 254 Q 210 266 232 254 L 232 214 Z"
+            d="M 188 212 L 188 256 Q 210 268 232 256 L 232 212 Z"
             fill="url(#skinShadow)"
           />
 
@@ -285,58 +339,6 @@ export default function BhaveshRigAvatar({ mode = 'hello' }) {
                 strokeWidth="2.8"
                 strokeLinecap="round"
               />
-            )}
-          </g>
-        </g>
-
-        {/* ============================================================
-            LEFT ARM & HAND BONE (waves/opens or reaches onto keyboard)
-            ============================================================ */}
-        <g className="rig-left-arm">
-          <path
-            d="M 136 262 C 98 286, 86 334, 114 368 L 146 364 C 134 338, 136 302, 146 278 Z"
-            fill="url(#armShade)"
-            stroke="rgba(255,255,255,0.35)"
-            strokeWidth="1.2"
-          />
-          <g className="rig-left-hand">
-            <circle
-              cx="132"
-              cy="370"
-              r="14"
-              fill="url(#skin3d)"
-              stroke="rgba(255,255,255,0.4)"
-              strokeWidth="1.2"
-            />
-          </g>
-        </g>
-
-        {/* ============================================================
-            RIGHT ARM & HAND BONE (waves in Hello, opens in Welcome, scrubs mouse/keys)
-            ============================================================ */}
-        <g className="rig-right-arm">
-          <path
-            d="M 284 262 C 322 286, 334 334, 306 368 L 274 364 C 286 338, 284 302, 274 278 Z"
-            fill="url(#armShade)"
-            stroke="rgba(255,255,255,0.35)"
-            strokeWidth="1.2"
-          />
-          <g className="rig-right-hand">
-            <circle
-              cx="288"
-              cy="370"
-              r="14"
-              fill="url(#skin3d)"
-              stroke="rgba(255,255,255,0.4)"
-              strokeWidth="1.2"
-            />
-            {mode === 'hello' && (
-              <g className="rig-wave-fingers">
-                <line x1="280" y1="358" x2="274" y2="344" stroke="url(#skin3d)" strokeWidth="6" strokeLinecap="round" />
-                <line x1="287" y1="355" x2="285" y2="340" stroke="url(#skin3d)" strokeWidth="6" strokeLinecap="round" />
-                <line x1="295" y1="357" x2="297" y2="342" stroke="url(#skin3d)" strokeWidth="6" strokeLinecap="round" />
-                <line x1="301" y1="362" x2="307" y2="350" stroke="url(#skin3d)" strokeWidth="5.5" strokeLinecap="round" />
-              </g>
             )}
           </g>
         </g>
