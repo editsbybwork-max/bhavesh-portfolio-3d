@@ -9,7 +9,6 @@ export default function VideoTheaterModal({
   onSelectVideo,
 }) {
   const currentIdx = playlist.findIndex((item) => item.id === video?.id);
-
   const hasPrev = currentIdx > 0;
   const hasNext = currentIdx >= 0 && currentIdx < playlist.length - 1;
 
@@ -37,7 +36,7 @@ export default function VideoTheaterModal({
 
   return (
     <div
-      className="theater-backdrop"
+      className="theater-overlay"
       role="dialog"
       aria-modal="true"
       aria-label={video.title}
@@ -45,19 +44,19 @@ export default function VideoTheaterModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="liquid-glass liquid-glass-strong theater-dialog">
-        <div className="theater-header">
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-            <span className="tag-pill">{video.niche}</span>
-            <span className="tag-pill">{video.length}</span>
-            <h3
-              style={{
-                margin: 0,
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                letterSpacing: '-0.02em',
-              }}
-            >
+      <div className="theater-box">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <span className="mini-tag">{video.niche}</span>
+            <span className="mini-tag">{video.length}</span>
+            <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700 }}>
               {video.title}
             </h3>
           </div>
@@ -65,15 +64,16 @@ export default function VideoTheaterModal({
           <button
             type="button"
             id="theater-close-btn"
-            className="theme-toggle-btn"
+            className="mobile-menu-trigger"
+            style={{ display: 'inline-flex' }}
             onClick={onClose}
             aria-label="Close video player"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
 
-        <div className="theater-frame-wrap">
+        <div className="theater-video-wrap">
           <iframe
             key={video.previewUrl}
             src={video.previewUrl}
@@ -83,67 +83,69 @@ export default function VideoTheaterModal({
           />
         </div>
 
-        <div className="theater-footer">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+          }}
+        >
+          <div style={{ display: 'flex', gap: 8 }}>
             <button
               type="button"
-              className="glass-capsule"
+              className="btn-outline"
               disabled={!hasPrev}
               style={{
-                height: 38,
+                height: 36,
                 padding: '0 14px',
-                cursor: hasPrev ? 'pointer' : 'not-allowed',
                 opacity: hasPrev ? 1 : 0.4,
-                color: 'var(--text-primary)',
               }}
               onClick={() =>
                 hasPrev && onSelectVideo(playlist[currentIdx - 1], playlist)
               }
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={15} />
               <span>Prev</span>
             </button>
-
             <button
               type="button"
-              className="glass-capsule"
+              className="btn-outline"
               disabled={!hasNext}
               style={{
-                height: 38,
+                height: 36,
                 padding: '0 14px',
-                cursor: hasNext ? 'pointer' : 'not-allowed',
                 opacity: hasNext ? 1 : 0.4,
-                color: 'var(--text-primary)',
               }}
               onClick={() =>
                 hasNext && onSelectVideo(playlist[currentIdx + 1], playlist)
               }
             >
               <span>Next</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </button>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <a
               href={video.previewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-capsule"
-              style={{ height: 38, padding: '0 14px', fontSize: '0.84rem' }}
+              className="btn-outline"
+              style={{ height: 36, padding: '0 14px', fontSize: '0.82rem' }}
             >
               <ExternalLink size={14} />
               <span>Open in Drive</span>
             </a>
-
             <a
               href={SITE_INFO.links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-btn-primary"
-              style={{ height: 38, padding: '0 16px', fontSize: '0.84rem' }}
+              className="btn-solid"
+              style={{ height: 36, padding: '0 16px', fontSize: '0.82rem' }}
             >
-              <MessageCircle size={15} />
+              <MessageCircle size={14} />
               <span>Request Similar Edit</span>
             </a>
           </div>

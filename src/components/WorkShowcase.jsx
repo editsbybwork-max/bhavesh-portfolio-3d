@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Film, Play, Search } from 'lucide-react';
+import { Film, Play } from 'lucide-react';
 import {
   ALL_LENGTHS,
   ALL_NICHES,
   PROJECTS,
   getFormatMatch,
 } from '../data/portfolioData';
-import LiquidGlassCard from './LiquidGlassCard';
 
 const FORMAT_TABS = [
   { id: 'All', label: 'All', count: PROJECTS.length },
@@ -58,24 +57,24 @@ export default function WorkShowcase({ onSelectVideo }) {
     : filteredProjects.slice(0, 6);
 
   return (
-    <section id="work" className="section-block">
+    <section
+      id="work"
+      className="section-wrap perf-section"
+      style={{ paddingTop: 24 }}
+    >
       <div className="container">
-        <div className="section-header">
+        <div className="section-head" style={{ marginBottom: 22 }}>
           <div>
-            <p className="section-eyebrow">SELECTED WORK</p>
-            <h2 className="section-title">Made to hold your attention.</h2>
+            <p className="eyebrow-label">SELECTED WORK · FULL ARCHIVE</p>
+            <h2 className="section-heading">All Edits ({PROJECTS.length}).</h2>
           </div>
-          <p className="section-subcopy">
+          <p className="section-desc">
             Different formats. Same obsession. Every frame has a reason.
           </p>
         </div>
 
-        <div
-          className="liquid-glass work-controls-bar"
-          role="region"
-          aria-label="Filter work"
-        >
-          <div className="format-tabs" role="tablist" aria-label="Format tabs">
+        <div className="filter-bar" role="region" aria-label="Filter work">
+          <div className="tab-group" role="tablist" aria-label="Format tabs">
             {FORMAT_TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -83,7 +82,7 @@ export default function WorkShowcase({ onSelectVideo }) {
                 role="tab"
                 aria-selected={formatTab === tab.id}
                 id={`tab-format-${tab.id.toLowerCase()}`}
-                className={`format-tab-btn ${
+                className={`filter-tab ${
                   formatTab === tab.id ? 'active' : ''
                 }`}
                 onClick={() => {
@@ -91,38 +90,25 @@ export default function WorkShowcase({ onSelectVideo }) {
                   setExpanded(false);
                 }}
               >
-                <span>{tab.label}</span>
-                <span className="tab-count">{tab.count}</span>
+                {tab.label} ({tab.count})
               </button>
             ))}
           </div>
 
-          <div className="work-filters-right">
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <Search
-                size={14}
-                style={{
-                  position: 'absolute',
-                  left: 12,
-                  color: 'var(--text-muted)',
-                  pointerEvents: 'none',
-                }}
-              />
-              <input
-                type="search"
-                id="work-search-input"
-                className="glass-search"
-                style={{ paddingLeft: 34, width: 175 }}
-                placeholder="Search edits..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                aria-label="Search edits"
-              />
-            </div>
+          <div className="filter-inputs">
+            <input
+              type="search"
+              id="work-search-input"
+              className="clean-input"
+              placeholder="Search edits..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search edits"
+            />
 
             <select
               id="filter-niche-select"
-              className="glass-select"
+              className="clean-select"
               aria-label="Filter by niche"
               value={niche}
               onChange={(e) => {
@@ -139,7 +125,7 @@ export default function WorkShowcase({ onSelectVideo }) {
 
             <select
               id="filter-length-select"
-              className="glass-select"
+              className="clean-select"
               aria-label="Filter by length"
               value={lengthFilter}
               onChange={(e) => {
@@ -158,20 +144,20 @@ export default function WorkShowcase({ onSelectVideo }) {
 
         {visibleProjects.length === 0 ? (
           <div
-            className="liquid-glass"
             style={{
-              borderRadius: 28,
-              padding: '48px 24px',
+              borderRadius: 24,
+              padding: 40,
               textAlign: 'center',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-subtle)',
             }}
           >
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-              No edits match these filters. Try resetting to All formats.
+            <p style={{ margin: '0 0 14px', color: 'var(--text-secondary)' }}>
+              No edits match these filters.
             </p>
             <button
               type="button"
-              className="apple-btn-primary"
-              style={{ marginTop: 18, height: 42 }}
+              className="btn-solid"
               onClick={() => {
                 setFormatTab('All');
                 setNiche('All niches');
@@ -183,15 +169,13 @@ export default function WorkShowcase({ onSelectVideo }) {
             </button>
           </div>
         ) : (
-          <div className="work-grid">
+          <div className="work-grid-3">
             {visibleProjects.map((project, idx) => {
               const thumbFailed = Boolean(failedThumbs[project.id]);
               return (
-                <LiquidGlassCard
+                <article
                   key={project.id}
-                  as="article"
-                  className="work-card"
-                  tiltStrength={6}
+                  className="video-tile"
                   onClick={() => onSelectVideo(project, filteredProjects)}
                   role="button"
                   tabIndex={0}
@@ -202,12 +186,12 @@ export default function WorkShowcase({ onSelectVideo }) {
                     }
                   }}
                 >
-                  <div className="work-card-media">
+                  <div className="video-tile-thumb">
                     {!thumbFailed ? (
                       <img
                         src={project.thumbnailUrl}
                         alt={project.title}
-                        className="work-card-thumb"
+                        className="reel-thumb-img"
                         loading="lazy"
                         onError={() =>
                           setFailedThumbs((prev) => ({
@@ -221,46 +205,54 @@ export default function WorkShowcase({ onSelectVideo }) {
                         style={{
                           width: '100%',
                           height: '100%',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          background:
-                            'radial-gradient(circle at 30% 25%, rgba(56,168,255,0.22), #0c0e14)',
+                          display: 'grid',
+                          placeItems: 'center',
                           color: 'rgba(255,255,255,0.45)',
                         }}
                       >
-                        <Film size={36} />
+                        <Film size={32} />
                       </div>
                     )}
-                    <div className="work-card-overlay">
-                      <span className="work-card-index">
+                    <div className="reel-play-badge">
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: 10,
+                          left: 10,
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.72rem',
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                          background: 'rgba(0,0,0,0.65)',
+                        }}
+                      >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="play-glass-orb" aria-hidden="true">
-                        <Play size={20} fill="currentColor" />
+                      <span className="play-pill-circle" aria-hidden="true">
+                        <Play size={16} fill="currentColor" />
                       </span>
                     </div>
                   </div>
 
-                  <div className="work-card-body">
-                    <h3 className="work-card-title">{project.title}</h3>
-                    <div className="work-card-tags">
-                      <span className="tag-pill">{project.niche}</span>
-                      <span className="tag-pill">{project.length}</span>
+                  <div className="video-tile-body">
+                    <h3 className="video-tile-title">{project.title}</h3>
+                    <div className="tag-row">
+                      <span className="mini-tag">{project.niche}</span>
+                      <span className="mini-tag">{project.length}</span>
                     </div>
                   </div>
-                </LiquidGlassCard>
+                </article>
               );
             })}
           </div>
         )}
 
         {filteredProjects.length > 6 && (
-          <div className="work-more-wrap">
+          <div style={{ marginTop: 28, display: 'flex', justifyContent: 'center' }}>
             <button
               type="button"
               id="toggle-more-videos-btn"
-              className="liquid-glass apple-btn-glass"
+              className="btn-outline"
               onClick={() => setExpanded((prev) => !prev)}
             >
               {expanded

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Apple-inspired Liquid Glass & 3D Interactive Portfolio for Bhavesh — Video Editor",
+  "description": "Zero-lag Monochrome 3D Editorial & NLE Workspace Portfolio for Bhavesh — Video Editor",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,8 +12,7 @@
   "dependencies": {
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "three": "^0.174.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

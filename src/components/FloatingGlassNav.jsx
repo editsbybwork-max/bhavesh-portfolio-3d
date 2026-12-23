@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X, MessageCircle } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work' },
+  { label: 'Kit', href: '#kit' },
   { label: 'Services', href: '#services' },
   { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
@@ -11,31 +12,27 @@ const NAV_ITEMS = [
 ];
 
 export default function FloatingGlassNav({ theme, onToggleTheme }) {
-  const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-      if (window.scrollY < 260) {
+      if (window.scrollY < 240) {
         setActiveHash('');
         return;
       }
-      const sections = ['contact', 'about', 'process', 'work', 'services'];
+      const sections = ['contact', 'about', 'process', 'services', 'work', 'kit'];
       let matched = '';
       for (const id of sections) {
         const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 240) {
-            matched = `#${id}`;
-            break;
-          }
+        if (el && el.getBoundingClientRect().top <= 240) {
+          matched = `#${id}`;
+          break;
         }
       }
       setActiveHash(matched);
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -43,24 +40,19 @@ export default function FloatingGlassNav({ theme, onToggleTheme }) {
 
   return (
     <>
-      <header className="nav-wrapper">
-        <nav
-          aria-label="Main navigation"
-          className={`liquid-glass liquid-glass-strong nav-dock ${
-            scrolled ? 'scrolled' : ''
-          }`}
-        >
-          <a href="#top" className="nav-brand">
-            <span className="nav-status-dot" aria-hidden="true" />
-            <span>{SITE_INFO.brand}</span>
+      <header className="top-nav-wrap">
+        <nav className="top-nav-bar" aria-label="Main navigation">
+          <a href="#top" className="brand-wordmark">
+            <span className="live-dot" aria-hidden="true" />
+            <span>BHAVESH</span>
           </a>
 
-          <div className="nav-links">
+          <div className="nav-center-links">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`nav-link-item ${
+                className={`nav-link-pill ${
                   activeHash === item.href ? 'active' : ''
                 }`}
                 onClick={() => setActiveHash(item.href)}
@@ -70,55 +62,55 @@ export default function FloatingGlassNav({ theme, onToggleTheme }) {
             ))}
           </div>
 
-          <div className="nav-actions">
+          <div className="nav-right-group">
             <button
               type="button"
               id="theme-toggle-btn"
-              className="theme-toggle-btn"
+              className="apple-switch"
               onClick={onToggleTheme}
-              aria-label={
-                theme === 'obsidian'
-                  ? 'Switch to Spatial Frost light theme'
-                  : 'Switch to Studio Obsidian dark theme'
-              }
+              role="switch"
+              aria-checked={theme === 'frost'}
+              aria-label="Toggle dark and light studio mode"
               title={
-                theme === 'obsidian' ? 'Spatial Frost' : 'Studio Obsidian'
+                theme === 'obsidian'
+                  ? 'Switch to Studio Light'
+                  : 'Switch to Cinema Dark'
               }
             >
-              {theme === 'obsidian' ? <Sun size={16} /> : <Moon size={16} />}
+              <span className="apple-switch-knob" />
             </button>
 
             <a
               href={SITE_INFO.links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-btn-primary nav-cta nav-cta-desktop"
+              className="btn-solid nav-cta-desktop"
+              style={{ height: 34, padding: '0 14px', fontSize: '0.82rem' }}
             >
-              <MessageCircle size={15} />
-              <span>Let&apos;s Talk</span>
+              Let&apos;s Talk
             </a>
 
             <button
               type="button"
               id="mobile-menu-toggle"
-              className="mobile-menu-btn"
+              className="mobile-menu-trigger"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
+              aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </nav>
       </header>
 
       {mobileOpen && (
-        <div className="liquid-glass liquid-glass-strong mobile-drawer">
+        <div className="mobile-nav-sheet">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`nav-link-item ${
+              className={`nav-link-pill ${
                 activeHash === item.href ? 'active' : ''
               }`}
               onClick={() => {
@@ -133,11 +125,11 @@ export default function FloatingGlassNav({ theme, onToggleTheme }) {
             href={SITE_INFO.links.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="apple-btn-primary"
-            style={{ marginTop: 6 }}
+            className="btn-solid"
+            style={{ marginTop: 4 }}
             onClick={() => setMobileOpen(false)}
           >
-            <MessageCircle size={16} />
+            <MessageCircle size={15} />
             <span>Let&apos;s Talk</span>
           </a>
         </div>
