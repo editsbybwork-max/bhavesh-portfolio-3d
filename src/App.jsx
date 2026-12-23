@@ -10,6 +10,8 @@ import {
 import { FAQS, SITE_INFO } from './data/portfolioData';
 import FloatingGlassNav from './components/FloatingGlassNav';
 import HeroEditorialStage from './components/HeroEditorialStage';
+import ClientReviewsSection from './components/ClientReviewsSection';
+import ViewsImpactCounter from './components/ViewsImpactCounter';
 import EditorWorkspaceKit from './components/EditorWorkspaceKit';
 import LaptopWorkShowcase from './components/LaptopWorkShowcase';
 import WorkShowcase from './components/WorkShowcase';
@@ -41,6 +43,8 @@ export default function App() {
 
       <main>
         <HeroEditorialStage />
+        <ClientReviewsSection />
+        <ViewsImpactCounter />
         <EditorWorkspaceKit />
         <LaptopWorkShowcase onSelectVideo={handleSelectVideo} />
         <WorkShowcase onSelectVideo={handleSelectVideo} />

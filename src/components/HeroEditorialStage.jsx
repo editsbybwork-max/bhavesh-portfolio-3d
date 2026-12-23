@@ -1,9 +1,68 @@
-import { useRef } from 'react';
-import { ArrowDown, Instagram, MessageCircle, Youtube } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowDown,
+  Coffee,
+  Instagram,
+  Laptop,
+  MessageCircle,
+  Scissors,
+  Sparkles,
+  Youtube,
+} from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
+
+const CHARACTER_MODES = [
+  {
+    id: 'hello',
+    label: 'Hello',
+    bubble: 'Hello! 👋 Ready to edit?',
+    hudTag: 'POSE 01 · SAYING HELLO',
+    icon: Sparkles,
+  },
+  {
+    id: 'welcome',
+    label: 'Welcome',
+    bubble: 'Welcome to my portfolio! 🎬',
+    hudTag: 'POSE 02 · WELCOME',
+    icon: Sparkles,
+  },
+  {
+    id: 'working',
+    label: 'Working',
+    bubble: 'On client work right now 💻',
+    hudTag: 'POSE 03 · WORKING',
+    icon: Laptop,
+  },
+  {
+    id: 'editing',
+    label: 'Editing',
+    bubble: 'Cutting reels frame by frame ✂️',
+    hudTag: 'POSE 04 · EDITING',
+    icon: Scissors,
+  },
+  {
+    id: 'sleeping',
+    label: 'Sleeping',
+    bubble: 'Rendering 4K overnight... 😴',
+    hudTag: 'POSE 05 · AFK SLEEPING',
+    icon: Coffee,
+  },
+];
 
 export default function HeroEditorialStage() {
   const stageRef = useRef(null);
+  const [modeIndex, setModeIndex] = useState(0);
+  const [autoCycle, setAutoCycle] = useState(true);
+
+  useEffect(() => {
+    if (!autoCycle) return undefined;
+    const timer = window.setInterval(() => {
+      setModeIndex((prev) => (prev + 1) % CHARACTER_MODES.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [autoCycle]);
+
+  const currentMode = CHARACTER_MODES[modeIndex];
 
   const handlePointerMove = (e) => {
     const el = stageRef.current;
@@ -13,9 +72,11 @@ export default function HeroEditorialStage() {
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
     el.style.setProperty('--px-back', `${(-nx * 24).toFixed(1)}px`);
-    el.style.setProperty('--py-back', `${(-ny * 14).toFixed(1)}px`);
+    el.style.setProperty('--py-back', `${(-ny * 12).toFixed(1)}px`);
     el.style.setProperty('--px-front', `${(nx * 20).toFixed(1)}px`);
-    el.style.setProperty('--py-front', `${(ny * 12).toFixed(1)}px`);
+    el.style.setProperty('--py-front', `${(ny * 10).toFixed(1)}px`);
+    el.style.setProperty('--tilt-y', `${(nx * 14).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-x', `${(-ny * 8).toFixed(2)}deg`);
   };
 
   const handlePointerLeave = () => {
@@ -25,6 +86,8 @@ export default function HeroEditorialStage() {
     el.style.setProperty('--py-back', '0px');
     el.style.setProperty('--px-front', '0px');
     el.style.setProperty('--py-front', '0px');
+    el.style.setProperty('--tilt-y', '0deg');
+    el.style.setProperty('--tilt-x', '0deg');
   };
 
   return (
@@ -34,10 +97,20 @@ export default function HeroEditorialStage() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <div className="container">
+      {/* Lightweight Animated 3D Studio Background Layer */}
+      <div className="hero-bg-stage" aria-hidden="true">
+        <div className="hero-bg-beam beam-left" />
+        <div className="hero-bg-beam beam-right" />
+        <div className="hero-bg-floor-grid" />
+        <span className="hero-bg-orb orb-1" />
+        <span className="hero-bg-orb orb-2" />
+        <span className="hero-bg-orb orb-3" />
+      </div>
+
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="hero-hud-row">
           <span>[ REC ● 4K · 24FPS ]</span>
-          <span>BHAVESH — VIDEO EDITOR</span>
+          <span>{currentMode.hudTag}</span>
         </div>
 
         <div ref={stageRef} className="hero-stage-center">
@@ -46,14 +119,89 @@ export default function HeroEditorialStage() {
           </div>
 
           <div className="hero-character-layer">
-            <div className="hero-character-float">
-              <img
-                src="/bhavesh-bw-cutout.png"
-                alt={SITE_INFO.portraitAlt}
-                className="hero-character-img"
-              />
+            <div className={`hero-character-pose pose-${currentMode.id}`}>
+              {/* Dynamic Animated Speech Bubble */}
+              <div
+                key={currentMode.id}
+                className="character-speech-bubble"
+                aria-live="polite"
+              >
+                <span className="speech-dot" aria-hidden="true" />
+                <span>{currentMode.bubble}</span>
+              </div>
+
+              {/* Contextual Floating 3D Editor Props per Pose */}
+              {currentMode.id === 'hello' && (
+                <div className="pose-prop prop-wave" aria-hidden="true">
+                  👋
+                </div>
+              )}
+
+              {currentMode.id === 'welcome' && (
+                <div className="pose-prop prop-badge" aria-hidden="true">
+                  <span>4K STUDIO</span>
+                </div>
+              )}
+
+              {currentMode.id === 'working' && (
+                <div className="pose-prop prop-laptop" aria-hidden="true">
+                  <div className="mini-laptop-screen">
+                    <span className="mini-bar w1" />
+                    <span className="mini-bar w2" />
+                    <span className="mini-bar w3" />
+                  </div>
+                  <div className="mini-laptop-base" />
+                </div>
+              )}
+
+              {currentMode.id === 'editing' && (
+                <div className="pose-prop prop-editing" aria-hidden="true">
+                  <Scissors size={16} />
+                  <span>CUT · 00:14</span>
+                </div>
+              )}
+
+              {currentMode.id === 'sleeping' && (
+                <div className="pose-prop prop-zzz" aria-hidden="true">
+                  <span className="z-1">Z</span>
+                  <span className="z-2">z</span>
+                  <span className="z-3">z</span>
+                </div>
+              )}
+
+              <div className="character-3d-frame">
+                <img
+                  src="/bhavesh-bw-cutout.png"
+                  alt={SITE_INFO.portraitAlt}
+                  className="hero-character-img"
+                />
+              </div>
+
+              <div className="character-floor-shadow" aria-hidden="true" />
             </div>
           </div>
+        </div>
+
+        {/* Interactive Pose Switcher Pills */}
+        <div className="pose-switcher-bar" role="group" aria-label="Character animations">
+          {CHARACTER_MODES.map((mode, idx) => {
+            const Icon = mode.icon;
+            const active = idx === modeIndex;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                className={`pose-pill-btn ${active ? 'active' : ''}`}
+                onClick={() => {
+                  setModeIndex(idx);
+                  setAutoCycle(false);
+                }}
+              >
+                <Icon size={13} />
+                <span>{mode.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="hero-flank-meta">

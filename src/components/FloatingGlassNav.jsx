@@ -3,11 +3,11 @@ import { Menu, MessageCircle, X } from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { label: 'Work', href: '#work' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Kit', href: '#kit' },
+  { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },
   { label: 'Process', href: '#process' },
-  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
