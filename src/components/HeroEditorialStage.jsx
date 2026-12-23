@@ -7,9 +7,11 @@ import {
   MessageCircle,
   Scissors,
   Sparkles,
+  User,
   Youtube,
 } from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
+import BhaveshRigAvatar from './BhaveshRigAvatar';
 
 const CHARACTER_MODES = [
   {
@@ -53,6 +55,7 @@ export default function HeroEditorialStage() {
   const stageRef = useRef(null);
   const [modeIndex, setModeIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
+  const [avatarView, setAvatarView] = useState('rig');
 
   useEffect(() => {
     if (!autoCycle) return undefined;
@@ -130,33 +133,9 @@ export default function HeroEditorialStage() {
                 <span>{currentMode.bubble}</span>
               </div>
 
-              {/* Contextual Floating 3D Editor Props per Pose */}
-              {currentMode.id === 'hello' && (
-                <div className="pose-prop prop-wave" aria-hidden="true">
-                  👋
-                </div>
-              )}
-
-              {currentMode.id === 'welcome' && (
-                <div className="pose-prop prop-badge" aria-hidden="true">
-                  <span>4K STUDIO</span>
-                </div>
-              )}
-
-              {currentMode.id === 'working' && (
-                <div className="pose-prop prop-laptop" aria-hidden="true">
-                  <div className="mini-laptop-screen">
-                    <span className="mini-bar w1" />
-                    <span className="mini-bar w2" />
-                    <span className="mini-bar w3" />
-                  </div>
-                  <div className="mini-laptop-base" />
-                </div>
-              )}
-
               {currentMode.id === 'editing' && (
                 <div className="pose-prop prop-editing" aria-hidden="true">
-                  <Scissors size={16} />
+                  <Scissors size={15} />
                   <span>CUT · 00:14</span>
                 </div>
               )}
@@ -170,11 +149,15 @@ export default function HeroEditorialStage() {
               )}
 
               <div className="character-3d-frame">
-                <img
-                  src="/bhavesh-bw-cutout.png"
-                  alt={SITE_INFO.portraitAlt}
-                  className="hero-character-img"
-                />
+                {avatarView === 'rig' ? (
+                  <BhaveshRigAvatar mode={currentMode.id} />
+                ) : (
+                  <img
+                    src="/bhavesh-bw-cutout.png"
+                    alt={SITE_INFO.portraitAlt}
+                    className="hero-character-img"
+                  />
+                )}
               </div>
 
               <div className="character-floor-shadow" aria-hidden="true" />
@@ -182,8 +165,12 @@ export default function HeroEditorialStage() {
           </div>
         </div>
 
-        {/* Interactive Pose Switcher Pills */}
-        <div className="pose-switcher-bar" role="group" aria-label="Character animations">
+        {/* Interactive Pose Switcher + Rig/Photo Toggle */}
+        <div
+          className="pose-switcher-bar"
+          role="group"
+          aria-label="Character animations"
+        >
           {CHARACTER_MODES.map((mode, idx) => {
             const Icon = mode.icon;
             const active = idx === modeIndex;
@@ -191,6 +178,7 @@ export default function HeroEditorialStage() {
               <button
                 key={mode.id}
                 type="button"
+                id={`pose-btn-${mode.id}`}
                 className={`pose-pill-btn ${active ? 'active' : ''}`}
                 onClick={() => {
                   setModeIndex(idx);
@@ -202,6 +190,19 @@ export default function HeroEditorialStage() {
               </button>
             );
           })}
+
+          <button
+            type="button"
+            id="avatar-view-toggle"
+            className="pose-pill-btn"
+            onClick={() =>
+              setAvatarView((prev) => (prev === 'rig' ? 'photo' : 'rig'))
+            }
+            title="Switch between Animated 3D Rig and B&W Portrait"
+          >
+            <User size={13} />
+            <span>{avatarView === 'rig' ? 'Real Photo' : '3D Character'}</span>
+          </button>
         </div>
 
         <div className="hero-flank-meta">
